@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Image coming soon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3F3FB"/><stop offset="1" stop-color="#F4FAFD"/></linearGradient>
+    <radialGradient id="r" cx="80%" cy="15%" r="60%"><stop offset="0" stop-color="#00C5DD" stop-opacity=".35"/><stop offset="1" stop-color="#00C5DD" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(8,126,208,.10)" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect width="1200" height="800" fill="url(#r)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <g transform="translate(600 342.8)">
+    <rect x="-48.400000000000006" y="-48.400000000000006" width="96.80000000000001" height="96.80000000000001" rx="22" fill="rgba(8,126,208,.12)"/>
+    <path d="M-24.200000000000003 0h48.400000000000006M0 -24.200000000000003v48.400000000000006" stroke="#087ED0" stroke-width="9.68" stroke-linecap="round"/>
+  </g>
+  <text x="50%" y="439.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#064B91">Image coming soon</text>
+  <text x="50%" y="481.20000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#5F7080">Add the photo to assets/images and update information.js</text>
+</svg>

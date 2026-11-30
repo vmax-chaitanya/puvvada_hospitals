@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us – Puvvada Hospitals</title>
+  <meta name="description" content="Learn about Puvvada Hospitals: our story, vision, mission, values, infrastructure and our commitment to patient care.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Puvvada Hospitals">
+  <meta property="og:title" content="About us – Puvvada Hospitals">
+  <meta property="og:description" content="Our story, vision, mission, values and infrastructure.">
+  <meta property="og:image" content="assets/images/hospital/about-hospital-corridor.jpg">
+  <meta name="theme-color" content="#087ED0">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">About</li></ol></nav>
+        <h1>About <span data-bind="hospital.name">Puvvada Hospitals</span></h1>
+        <p data-bind="hospital.tagline"></p>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="section" aria-labelledby="introTitle">
+      <div class="container">
+        <div class="intro-grid">
+          <div data-reveal>
+            <h2 id="introTitle">Who we are</h2>
+            <p class="lead" data-bind="about.introduction"></p>
+            <p data-bind="hospital.description"></p>
+            <div id="historyBlock" class="mt-4">
+              <h3>Our story</h3>
+              <p data-bind="about.history" data-bind-hide></p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-pv" href="#" data-appointment><i class="bi bi-whatsapp"></i> <span data-bind="appointment.buttonText">Book appointment</span></a>
+              <a class="btn btn-pv-outline" href="doctors.html">Our doctors</a>
+            </div>
+          </div>
+          <div class="photo-frame" data-reveal style="--reveal-delay: 120ms">
+            <img data-bind-attr="src:hospital.aboutImage" alt="Puvvada Hospitals building" width="1200" height="1400" loading="lazy">
+            <div class="photo-caption"><span class="ic"><i class="bi bi-hospital"></i></span><span data-bind="hospital.name">Puvvada Hospitals</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founders -->
+    <section class="section section-mist" id="founders" aria-labelledby="foundersTitle">
+      <div class="container">
+        <div class="founders-grid">
+          <div class="founders-photo" data-reveal>
+            <div class="photo-frame wide">
+              <img id="foundersImage" alt="The founders of Puvvada Hospitals" width="1400" height="1050" loading="lazy">
+            </div>
+            <div class="founders-badge"><strong id="foundersYears"></strong><span id="foundersYearsLabel"></span></div>
+          </div>
+          <div data-reveal style="--reveal-delay: 120ms">
+            <h2 id="foundersTitle"></h2>
+            <div class="founders-names"><strong id="foundersNames"></strong><span id="foundersRoles"></span></div>
+            <div id="foundersText"></div>
+            <a class="btn btn-pv-outline mt-3" href="doctors.html">Meet the doctors <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & mission -->
+    <section class="section" id="visionMission" aria-labelledby="vmTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="vmTitle">Vision and mission</h2>
+        </div>
+        <div class="vm-grid">
+          <div class="vm-card is-accent" id="visionCard" data-reveal>
+            <span class="icon-tile"><i class="bi bi-eye"></i></span>
+            <h3>Our vision</h3>
+            <p data-bind="about.vision"></p>
+          </div>
+          <div class="vm-card" id="missionCard" data-reveal style="--reveal-delay: 100ms">
+            <span class="icon-tile"><i class="bi bi-bullseye"></i></span>
+            <h3>Our mission</h3>
+            <p data-bind="about.mission"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core values -->
+    <section class="section section-mist" id="values" aria-labelledby="valuesTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="valuesTitle">Core values</h2>
+          <p>The principles that guide how our teams work.</p>
+        </div>
+        <div class="values-grid" id="valuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Infrastructure -->
+    <section class="section" id="infrastructure" aria-labelledby="infraTitle">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="photo-frame wide" data-reveal>
+            <img data-bind-attr="src:hospital.infrastructureImage" alt="Puvvada Hospitals infrastructure" width="1400" height="1000" loading="lazy">
+          </div>
+          <div data-reveal style="--reveal-delay: 120ms">
+            <h2 id="infraTitle">Hospital infrastructure</h2>
+            <p class="lead mb-4">Spaces and departments designed for safe, comfortable treatment.</p>
+            <div class="feature-list" id="infraList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities & equipment -->
+    <section class="section section-mist" id="facilities" aria-labelledby="facTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="facTitle">Facilities and equipment</h2>
+          <p>Services available on the premises.</p>
+        </div>
+        <div class="facility-grid" id="facilitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Patient care commitment -->
+    <section class="section" id="commitment" aria-labelledby="commitTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="commitTitle">Our commitment to patient care</h2>
+        </div>
+        <div class="commit-card" data-reveal><p data-bind="about.patientCareCommitment"></p></div>
+      </div>
+    </section>
+
+    <!-- Hospital photographs -->
+    <section class="section section-mist" id="photos" aria-labelledby="photosTitle">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head" data-reveal>
+            <h2 id="photosTitle">Hospital photographs</h2>
+          </div>
+          <a class="btn btn-pv-outline" href="gallery.html" data-reveal>Full gallery <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="gallery-grid" id="aboutGallery"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <img data-bind-attr="src:hospital.ctaImage" alt="" aria-hidden="true" loading="lazy">
+          <h2>Need to see a doctor? We are a message away.</h2>
+          <p>Book an appointment on WhatsApp or call the hospital and our front desk will help you choose the right consultant.</p>
+          <div class="actions">
+            <a class="btn btn-pv-white" href="#" data-appointment><i class="bi bi-whatsapp"></i> <span data-bind="appointment.buttonText">Book appointment</span></a>
+            <a class="btn btn-pv-ghost" href="#" data-tel="primary"><i class="bi bi-telephone"></i> Call the hospital</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/data/information.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    /* About page: small inline renderer kept here because the spec lists no
+       about.js. It only uses PV helpers and information.js data. */
+    document.addEventListener("DOMContentLoaded", function () {
+      var PV = window.PV; if (!PV) return;
+      var INFO = PV.info, esc = PV.esc, has = PV.has, byId = PV.byId;
+      var about = INFO.about || {};
+
+      if (!has(about.history)) byId("historyBlock").classList.add("hidden");
+
+      /* Founders section */
+      var f = about.founders || {};
+      if (!has(f.image) && !has(f.description)) { byId("founders").classList.add("hidden"); }
+      else {
+        var fi = byId("foundersImage");
+        if (has(f.image)) fi.src = f.image; else fi.parentNode.classList.add("hidden");
+        byId("foundersTitle").textContent = f.heading || "Our founders";
+        var names = byId("foundersNames"), roles = byId("foundersRoles");
+        if (has(f.names)) names.textContent = f.names; else names.classList.add("hidden");
+        if (has(f.roles)) roles.textContent = f.roles; else roles.classList.add("hidden");
+        var paras = Array.isArray(f.description) ? f.description : [f.description];
+        byId("foundersText").innerHTML = paras.filter(has).map(function (p, i) { return "<p" + (i === 0 ? ' class="lead"' : "") + ">" + esc(p) + "</p>"; }).join("");
+        var badge = document.querySelector(".founders-badge");
+        if (has(f.yearsBadge)) { byId("foundersYears").textContent = f.yearsBadge; byId("foundersYearsLabel").textContent = f.yearsLabel || ""; }
+        else badge.classList.add("hidden");
+      }
+      if (!has(about.vision)) byId("visionCard").classList.add("hidden");
+      if (!has(about.mission)) byId("missionCard").classList.add("hidden");
+      if (!has(about.vision) && !has(about.mission)) byId("visionMission").classList.add("hidden");
+      if (!has(about.patientCareCommitment)) byId("commitment").classList.add("hidden");
+
+      if (PV.hideIfEmpty("values", about.values)) {
+        byId("valuesGrid").innerHTML = about.values.map(function (v) {
+          return '<div class="value-item"><i class="bi ' + esc(v.icon || "bi-star") + '"></i><h3>' + esc(v.title) + "</h3>" + (has(v.description) ? "<p>" + esc(v.description) + "</p>" : "") + "</div>";
+        }).join("");
+        PV.staggerChildren(byId("valuesGrid"));
+      }
+      if (PV.hideIfEmpty("infrastructure", about.infrastructure)) {
+        byId("infraList").innerHTML = about.infrastructure.map(function (i) {
+          return '<div class="feature-item"><span class="icon-tile"><i class="bi ' + esc(i.icon || "bi-building") + '"></i></span><div><h3>' + esc(i.title) + "</h3>" + (has(i.description) ? "<p>" + esc(i.description) + "</p>" : "") + "</div></div>";
+        }).join("");
+      }
+      if (PV.hideIfEmpty("facilities", INFO.facilities)) {
+        byId("facilitiesGrid").innerHTML = INFO.facilities.map(function (f) {
+          return '<div class="facility-item"><i class="bi ' + esc(f.icon || "bi-check2-circle") + '"></i><div><h3>' + esc(f.title) + "</h3>" + (has(f.description) ? "<p>" + esc(f.description) + "</p>" : "") + "</div></div>";
+        }).join("");
+        PV.staggerChildren(byId("facilitiesGrid"), 50);
+      }
+      var photos = (INFO.gallery || []).filter(function (g) { return has(g.image); }).slice(0, 4);
+      if (PV.hideIfEmpty("photos", photos)) {
+        byId("aboutGallery").innerHTML = photos.map(function (g, i) {
+          return '<a class="gallery-item' + (i === 0 ? " is-wide" : "") + '" href="gallery.html">' + PV.img(g.image, g.title || "Hospital photo", 'loading="lazy"') + '<span class="gallery-cap">' + esc(g.title) + "</span></a>";
+        }).join("");
+        PV.staggerChildren(byId("aboutGallery"));
+      }
+    });
+  </script>
+</body>
+</html>
