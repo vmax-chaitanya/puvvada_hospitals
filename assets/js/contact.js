@@ -1,9 +1,8 @@
 /* =====================================================================
    contact.js – contact.html
    Contact cards, working hours, social links, Google Maps embed and a
-   validated contact form. The form never pretends to send e-mail:
-   depending on contactForm.mode it either opens WhatsApp with the
-   message pre-filled or shows a clear demo success message.
+   validated contact form. The form never sends e-mail. On submit it
+   shows a success message and asks the visitor to call the hospital.
    ===================================================================== */
 (function () {
   "use strict";
@@ -21,10 +20,7 @@
       var addr = PV.fullAddress();
       if (addr) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-geo-alt-fill"></i></span><div><h3>Hospital address</h3><p>' + esc(addr) + "</p>" + (PV.mapsLink() ? '<a class="sub text-primary-pv" href="' + esc(PV.mapsLink()) + '" target="_blank" rel="noopener noreferrer">Get directions <i class="bi bi-arrow-up-right"></i></a>' : "") + "</div></div>";
       var phones = (contact.phone || []).filter(has);
-      if (phones.length) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-telephone-fill"></i></span><div><h3>Phone</h3>' + phones.map(function (p) { return '<a href="' + esc(PV.telUrl(p)) + '">' + esc(p) + "</a>"; }).join("") + "</div></div>";
-      if (has(contact.emergencyPhone)) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-plus-circle-fill"></i></span><div><h3>Emergency</h3><a href="' + esc(PV.telUrl(contact.emergencyPhone)) + '">' + esc(contact.emergencyPhone) + '</a><span class="sub">Available 24 hours, every day</span></div></div>';
-      var wa = PV.whatsappUrl();
-      if (wa) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-whatsapp"></i></span><div><h3>WhatsApp</h3><a href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">+' + esc(PV.digits(contact.whatsapp)) + '</a><span class="sub">Tap to start a chat</span></div></div>';
+      if (phones.length) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-phone-fill"></i></span><div><h3>Mobile</h3>' + phones.map(function (p) { return '<a href="' + esc(PV.telUrl(p)) + '">' + esc(p) + "</a>"; }).join("") + "</div></div>";
       if (has(contact.email)) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-envelope-fill"></i></span><div><h3>Email</h3><a href="' + esc(PV.mailUrl(contact.email)) + '">' + esc(contact.email) + "</a></div></div>";
       list.innerHTML = cards;
     }
@@ -57,15 +53,11 @@
     if (!form) return;
     var note = byId("formNote");
     var success = byId("formSuccess");
-    var submitBtn = form.querySelector("[type=submit]");
-    var useWhatsApp = (formCfg.mode || "whatsapp") === "whatsapp" && PV.isValidWhatsApp(contact.whatsapp);
-
+    var phone = PV.primaryPhone();
     if (note) {
-      note.innerHTML = '<i class="bi bi-info-circle-fill"></i><span>' + (useWhatsApp
-        ? "Sending opens WhatsApp with your message filled in, so you can send it straight to the hospital."
-        : "This form does not send e-mail. For anything urgent please call the hospital directly.") + "</span>";
+      note.innerHTML = '<i class="bi bi-info-circle-fill"></i><span>This form does not send e-mail. For appointments and anything urgent, call ' +
+        (has(phone) ? '<a href="' + esc(PV.telUrl(phone)) + '">' + esc(phone) + "</a>" : "the hospital") + ".</span>";
     }
-    if (submitBtn && useWhatsApp) submitBtn.innerHTML = '<i class="bi bi-whatsapp"></i> Send on WhatsApp';
 
     var fields = {
       name: { el: byId("fullName"), test: function (v) { return v.trim().length >= 2; } },
@@ -97,23 +89,14 @@
         if (firstBad) firstBad.focus();
         return;
       }
-      var v = function (key) { return fields[key].el ? fields[key].el.value.trim() : ""; };
-      if (useWhatsApp) {
-        var text = "Hello " + (hospital.name || "") + ",\n\n" +
-          "Name: " + v("name") + "\n" +
-          "Phone: " + v("phone") + "\n" +
-          (v("email") ? "Email: " + v("email") + "\n" : "") +
-          "Subject: " + v("subject") + "\n\n" + v("message");
-        window.open(PV.whatsappUrl(text), "_blank", "noopener");
-        showSuccess("Your message is ready in WhatsApp. If a new window did not open, please allow pop-ups and try again.");
-      } else {
-        showSuccess(formCfg.demoSuccessMessage || "Thank you. This is a demo form and nothing has been sent.");
-      }
+      var text = formCfg.demoSuccessMessage || "Thank you. This form does not send messages.";
+      if (has(phone)) text += " Please call " + phone + ".";
+      showSuccess(text);
     });
 
     function showSuccess(text) {
       if (!success) return;
-      success.innerHTML = '<div class="d-flex gap-3 align-items-start"><i class="bi bi-check-circle-fill fs-4 text-primary-pv"></i><div><strong class="d-block mb-1">Message prepared</strong>' + esc(text) + "</div></div>";
+      success.innerHTML = '<div class="d-flex gap-3 align-items-start"><i class="bi bi-check-circle-fill fs-4 text-primary-pv"></i><div><strong class="d-block mb-1">Thank you</strong>' + esc(text) + "</div></div>";
       success.classList.add("is-visible");
       form.reset();
       Object.keys(fields).forEach(function (key) { if (fields[key].el) fields[key].el.classList.remove("is-valid", "is-invalid"); });

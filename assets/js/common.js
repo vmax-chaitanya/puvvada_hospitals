@@ -1,8 +1,8 @@
 /* =====================================================================
    common.js – shared behaviour for every page
    - Reads window.HOSPITAL_INFO (assets/data/information.js)
-   - Renders header, footer, floating WhatsApp button and mobile bar
-   - Builds WhatsApp / tel / mail links
+   - Renders header, footer and the mobile call bar
+   - Builds tel / mail links
    - Active navigation, sticky header, scroll reveal, image fallbacks
    - Exposes window.PV with helpers used by page scripts
    ===================================================================== */
@@ -27,26 +27,11 @@
     return value !== undefined && value !== null && String(value).trim() !== "";
   }
   function digits(value) { return String(value || "").replace(/\D/g, ""); }
-  function isValidWhatsApp(number) { var d = digits(number); return d.length >= 10 && d.length <= 15; }
   function telUrl(number) { return "tel:" + String(number || "").replace(/[^\d+]/g, ""); }
   function mailUrl(email) { return "mailto:" + String(email || "").trim(); }
   function primaryPhone() { return Array.isArray(contact.phone) && contact.phone.length ? contact.phone[0] : ""; }
-  function whatsappUrl(message) {
-    if (!isValidWhatsApp(contact.whatsapp)) return "";
-    var text = message || appointment.whatsappMessage || ("Hello " + (hospital.name || "") + ", I would like to book an appointment.");
-    return "https://wa.me/" + digits(contact.whatsapp) + "?text=" + encodeURIComponent(text);
-  }
-  function doctorMessage(doctorName) {
-    var template = appointment.doctorMessage || "Hello, I would like to book an appointment with {doctor}.";
-    return template.replace("{doctor}", doctorName || "a doctor");
-  }
-  function doctorWhatsappUrl(doctorName) { return whatsappUrl(doctorMessage(doctorName)); }
-  /* Fallback destination when WhatsApp is not configured */
-  function appointmentHref(message) { return whatsappUrl(message) || (has(primaryPhone()) ? telUrl(primaryPhone()) : "contact.html"); }
-  function appointmentAttrs(message) {
-    var wa = whatsappUrl(message);
-    return 'href="' + esc(appointmentHref(message)) + '"' + (wa ? ' target="_blank" rel="noopener noreferrer"' : "");
-  }
+  function appointmentHref() { return has(primaryPhone()) ? telUrl(primaryPhone()) : "contact.html"; }
+  function appointmentAttrs() { return 'href="' + esc(appointmentHref()) + '"'; }
   function fullAddress(separator) {
     var a = contact.address || {};
     return [a.street, a.area, a.city, a.district, a.state, a.pincode, a.country].filter(has).join(separator || ", ");
@@ -122,7 +107,7 @@
           (meta ? '<ul class="doctor-meta">' + meta + "</ul>" : "") +
           (has(doc.description) && !options.compact ? '<p class="doctor-desc">' + esc(doc.description) + "</p>" : "") +
           '<div class="doctor-actions">' +
-            '<a class="btn btn-pv btn-sm" ' + appointmentAttrs(doctorMessage(doc.name)) + '><i class="bi bi-whatsapp"></i> Book</a>' +
+            '<a class="btn btn-pv btn-sm" ' + appointmentAttrs() + '><i class="bi bi-telephone"></i> Call</a>' +
             (hasDetails && options.details !== false ? '<button type="button" class="btn btn-pv-outline btn-sm" data-doctor-details="' + esc(doc.id) + '">View details</button>' : "") +
           "</div>" +
         "</div>" +
@@ -161,7 +146,7 @@
         (facts ? '<ul class="doctor-meta mb-3">' + facts + "</ul>" : "") +
         (has(doc.description) ? '<p class="text-muted">' + esc(doc.description) + "</p>" : "") +
         '<div class="d-flex flex-wrap gap-2 mt-4">' +
-          '<a class="btn btn-pv" ' + appointmentAttrs(doctorMessage(doc.name)) + '><i class="bi bi-whatsapp"></i> ' + esc(appointment.buttonText || "Book appointment") + "</a>" +
+          '<a class="btn btn-pv" ' + appointmentAttrs() + '><i class="bi bi-telephone"></i> ' + esc(appointment.buttonText || "Call to book") + "</a>" +
           (has(primaryPhone()) ? '<a class="btn btn-pv-outline" href="' + esc(telUrl(primaryPhone())) + '"><i class="bi bi-telephone"></i> Call hospital</a>' : "") +
         "</div>" +
       "</div>";
@@ -193,7 +178,7 @@
           '<ul class="navbar-nav nav-main ms-auto align-items-lg-center">' + links + "</ul>" +
           '<div class="header-actions">' +
             (has(phone) ? '<a class="header-phone" href="' + esc(telUrl(phone)) + '"><span class="ph-ic"><i class="bi bi-telephone-fill"></i></span><span><small>Call us</small>' + esc(phone) + "</span></a>" : "") +
-            '<a class="btn btn-pv" ' + appointmentAttrs() + '><i class="bi bi-calendar2-check"></i> ' + esc(appointment.buttonText || "Book appointment") + "</a>" +
+            '<a class="btn btn-pv" ' + appointmentAttrs() + '><i class="bi bi-telephone-fill"></i> ' + esc(appointment.buttonText || "Call to book") + "</a>" +
           "</div>" +
         "</div>" +
       "</div></nav>";
@@ -214,8 +199,7 @@
     var contactItems = "";
     var addr = fullAddress();
     if (addr) contactItems += '<li><i class="bi bi-geo-alt-fill"></i><span>' + esc(addr) + "</span></li>";
-    (contact.phone || []).filter(has).forEach(function (p) { contactItems += '<li><i class="bi bi-telephone-fill"></i><a href="' + esc(telUrl(p)) + '">' + esc(p) + "</a></li>"; });
-    if (has(contact.emergencyPhone)) contactItems += '<li><i class="bi bi-plus-circle-fill"></i><a href="' + esc(telUrl(contact.emergencyPhone)) + '">Emergency: ' + esc(contact.emergencyPhone) + "</a></li>";
+    (contact.phone || []).filter(has).forEach(function (p) { contactItems += '<li><i class="bi bi-phone-fill"></i><a href="' + esc(telUrl(p)) + '">Mobile: ' + esc(p) + "</a></li>"; });
     if (has(contact.email)) contactItems += '<li><i class="bi bi-envelope-fill"></i><a href="' + esc(mailUrl(contact.email)) + '">' + esc(contact.email) + "</a></li>";
     var hours = (contact.workingHours || [])[0];
     if (hours && has(hours.time)) contactItems += '<li><i class="bi bi-clock-fill"></i><span>' + esc(hours.days ? hours.days + ": " : "") + esc(hours.time) + "</span></li>";
@@ -231,7 +215,7 @@
           "<div><h4>Quick links</h4><ul class=\"footer-links\">" + quick + "</ul></div>" +
           (specs ? "<div><h4>Specialities</h4><ul class=\"footer-links\">" + specs + "</ul></div>" : "<div></div>") +
           "<div><h4>Contact</h4><ul class=\"footer-contact\">" + contactItems + "</ul>" +
-            '<a class="btn btn-pv btn-sm mt-3" ' + appointmentAttrs() + '><i class="bi bi-whatsapp"></i> ' + esc(appointment.buttonText || "Book appointment") + "</a>" +
+            '<a class="btn btn-pv btn-sm mt-3" ' + appointmentAttrs() + '><i class="bi bi-telephone-fill"></i> ' + esc(appointment.buttonText || "Call to book") + "</a>" +
           "</div>" +
         "</div>" +
         '<div class="footer-bottom">' +
@@ -241,19 +225,14 @@
       "</div>";
   }
 
-  /* ---------- floating WhatsApp + mobile bar ------------------------- */
+  /* ---------- mobile call bar ----------------------------------------- */
   function renderFloatingActions() {
-    var wa = whatsappUrl();
     var phone = primaryPhone();
-    var html = "";
-    if (wa) html += '<a class="wa-float" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>';
-    if (wa || has(phone)) {
-      html += '<div class="mobile-bar" role="navigation" aria-label="Quick actions">' +
-        (has(phone) ? '<a class="btn btn-pv-outline" href="' + esc(telUrl(phone)) + '"><i class="bi bi-telephone-fill"></i> Call</a>' : "") +
-        (wa ? '<a class="btn btn-pv" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> ' + esc(appointment.buttonText || "Book appointment") + "</a>" : "") +
-        "</div>";
-    }
-    if (html) document.body.insertAdjacentHTML("beforeend", html);
+    if (!has(phone)) return;
+    document.body.insertAdjacentHTML("beforeend",
+      '<div class="mobile-bar" role="navigation" aria-label="Quick actions">' +
+        '<a class="btn btn-pv" href="' + esc(telUrl(phone)) + '"><i class="bi bi-telephone-fill"></i> Call ' + esc(phone) + "</a>" +
+      "</div>");
   }
 
   /* ---------- generic data binding ----------------------------------- */
@@ -277,14 +256,12 @@
       });
     });
     root.querySelectorAll("[data-appointment]").forEach(function (el) {
-      var msg = el.getAttribute("data-appointment");
-      var wa = whatsappUrl(msg || undefined);
-      el.setAttribute("href", appointmentHref(msg || undefined));
-      if (wa) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer"); }
+      el.setAttribute("href", appointmentHref());
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
     });
     root.querySelectorAll("[data-tel]").forEach(function (el) {
-      var key = el.getAttribute("data-tel");
-      var number = key === "emergency" ? contact.emergencyPhone : primaryPhone();
+      var number = primaryPhone();
       if (has(number)) el.setAttribute("href", telUrl(number)); else el.classList.add("hidden");
     });
     root.querySelectorAll("[data-social]").forEach(function (el) { el.innerHTML = socialLinks(el.getAttribute("data-social") || "social-row"); });
@@ -338,7 +315,6 @@
   /* ---------- public API --------------------------------------------- */
   window.PV = {
     info: INFO, esc: esc, has: has, digits: digits, img: img, byId: byId,
-    isValidWhatsApp: isValidWhatsApp, whatsappUrl: whatsappUrl, doctorWhatsappUrl: doctorWhatsappUrl,
     appointmentHref: appointmentHref, appointmentAttrs: appointmentAttrs,
     telUrl: telUrl, mailUrl: mailUrl, primaryPhone: primaryPhone,
     fullAddress: fullAddress, mapsLink: mapsLink, mapEmbedUrl: mapEmbedUrl,

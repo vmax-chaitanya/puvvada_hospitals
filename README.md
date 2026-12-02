@@ -18,7 +18,7 @@ puvvada-hospitals/
 ├── assets/
 │   ├── css/style.css     All custom styling
 │   ├── js/
-│   │   ├── common.js     Header, footer, WhatsApp links, shared helpers
+│   │   ├── common.js     Header, footer, call links, shared helpers
 │   │   ├── home.js       Home page sections
 │   │   ├── doctors.js    Doctor listing, search, filters, details modal
 │   │   ├── gallery.js    Gallery grid, filters, lightbox
@@ -140,9 +140,7 @@ In `information.js`, edit the `contact` object:
 
 ```js
 contact: {
-  phone: ["+91 98765 43210", "+91 98765 43211"],  // first number is the primary one
-  emergencyPhone: "+91 98765 43212",
-  whatsapp: "919876543210",   // digits only, with country code, no + or spaces
+  phone: ["08647 225464"],  // first number is shown as the mobile number
   email: "info@example.com",
   ...
   workingHours: [
@@ -154,11 +152,9 @@ contact: {
 
 These values update the header, footer, home page, contact page, quick-access strip and the mobile call bar at once.
 
-**WhatsApp:** every "Book appointment" button opens WhatsApp with the message from `appointment.whatsappMessage`. Doctor cards use `appointment.doctorMessage` where `{doctor}` is replaced by the doctor's name. If the WhatsApp number is empty or invalid, the buttons fall back to a phone call link.
+Every "Call to book" button dials the first number in `contact.phone`. That same number is labelled **Mobile** on the contact page and in the footer.
 
-**Contact form:** `contactForm.mode` controls what happens on submit:
-- `"whatsapp"` – opens WhatsApp with the form content pre-filled (nothing is emailed).
-- `"demo"` – shows the `demoSuccessMessage` only.
+**Contact form:** the form does not send email. On submit it shows `contactForm.demoSuccessMessage` and the hospital mobile number.
 
 ---
 
@@ -229,7 +225,6 @@ All paths are relative, so the site also works inside a sub-folder such as `exam
 
 - [ ] Replace every value in `assets/data/information.js` with real information.
 - [x] Hospital photographs added (hero, page blocks and gallery). Unedited originals are kept outside the site in `../hospital-photos-originals/`.
-- [ ] Set the real WhatsApp number (digits only).
 - [ ] Paste the Google Maps embed URL.
 - [ ] Update `<title>`, `<meta name="description">` and `og:` tags in each HTML page if you want different wording.
 - [ ] Open every page on a phone and a desktop and click every button once.

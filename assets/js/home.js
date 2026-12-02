@@ -23,16 +23,13 @@
     var badge = byId("heroBadge");
     if (badge) { if (has(hospital.highlightBadge)) badge.querySelector("span:last-child").textContent = hospital.highlightBadge; else badge.classList.add("hidden"); }
 
-    /* Quick strip: emergency / hours / WhatsApp ----------------------- */
+    /* Quick strip: hours / mobile -------------------------------------- */
     var strip = byId("quickStrip");
     if (strip) {
       var items = "";
-      if (has(contact.emergencyPhone)) items += '<a class="quick-item is-emergency" href="' + esc(PV.telUrl(contact.emergencyPhone)) + '"><span class="ic"><i class="bi bi-plus-circle-fill"></i></span><span><small>Emergency, any hour</small><strong>' + esc(contact.emergencyPhone) + "</strong></span></a>";
       var hours = (contact.workingHours || [])[0];
       if (hours && has(hours.time)) items += '<a class="quick-item" href="contact.html#hours"><span class="ic"><i class="bi bi-clock-fill"></i></span><span><small>' + esc(hours.days || "Working hours") + "</small><strong>" + esc(hours.time) + "</strong></span></a>";
-      var wa = PV.whatsappUrl();
-      if (wa) items += '<a class="quick-item" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer"><span class="ic"><i class="bi bi-whatsapp"></i></span><span><small>Book on WhatsApp</small><strong>' + esc(INFO.appointment && INFO.appointment.buttonText || "Book appointment") + "</strong></span></a>";
-      else if (has(PV.primaryPhone())) items += '<a class="quick-item" href="' + esc(PV.telUrl(PV.primaryPhone())) + '"><span class="ic"><i class="bi bi-telephone-fill"></i></span><span><small>Call to book</small><strong>' + esc(PV.primaryPhone()) + "</strong></span></a>";
+      if (has(PV.primaryPhone())) items += '<a class="quick-item" href="' + esc(PV.telUrl(PV.primaryPhone())) + '"><span class="ic"><i class="bi bi-phone-fill"></i></span><span><small>Mobile</small><strong>' + esc(PV.primaryPhone()) + "</strong></span></a>";
       if (items) strip.querySelector(".quick-strip-inner").innerHTML = items;
       else { strip.classList.add("hidden"); var after = document.querySelector(".after-strip"); if (after) after.classList.remove("after-strip"); }
     }
@@ -206,8 +203,7 @@
       var addr = PV.fullAddress();
       if (addr) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-geo-alt-fill"></i></span><div><h3>Address</h3><p>' + esc(addr) + "</p>" + (PV.mapsLink() ? '<a class="sub text-primary-pv" href="' + esc(PV.mapsLink()) + '" target="_blank" rel="noopener noreferrer">Get directions <i class="bi bi-arrow-up-right"></i></a>' : "") + "</div></div>";
       var phones = (contact.phone || []).filter(has);
-      if (phones.length) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-telephone-fill"></i></span><div><h3>Phone</h3>' + phones.map(function (p) { return '<a href="' + esc(PV.telUrl(p)) + '">' + esc(p) + "</a>"; }).join("") + "</div></div>";
-      if (has(contact.emergencyPhone)) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-plus-circle-fill"></i></span><div><h3>Emergency</h3><a href="' + esc(PV.telUrl(contact.emergencyPhone)) + '">' + esc(contact.emergencyPhone) + '</a><span class="sub">Available 24 hours</span></div></div>';
+      if (phones.length) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-phone-fill"></i></span><div><h3>Mobile</h3>' + phones.map(function (p) { return '<a href="' + esc(PV.telUrl(p)) + '">' + esc(p) + "</a>"; }).join("") + "</div></div>";
       if (has(contact.email)) cards += '<div class="contact-card"><span class="icon-tile"><i class="bi bi-envelope-fill"></i></span><div><h3>Email</h3><a href="' + esc(PV.mailUrl(contact.email)) + '">' + esc(contact.email) + "</a></div></div>";
       contactList.innerHTML = cards;
       if (!cards) byId("homeContact").classList.add("hidden");

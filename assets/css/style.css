@@ -170,12 +170,11 @@ img { max-width: 100%; height: auto; }
 
 /* Quick access strip overlapping hero bottom */
 .quick-strip { position: relative; z-index: 2; transform: translateY(50%); margin-top: calc(-1 * clamp(1rem, 2vw, 1.5rem)); }
-.quick-strip-inner { background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-lift); border: 1px solid var(--pv-line); display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
+.quick-strip-inner { background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-lift); border: 1px solid var(--pv-line); display: grid; grid-template-columns: repeat(2, 1fr); overflow: hidden; }
 .quick-item { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; color: var(--pv-ink); transition: background var(--dur); }
 .quick-item + .quick-item { border-left: 1px solid var(--pv-line); }
 .quick-item:hover { background: var(--pv-mist); color: var(--pv-ink); }
 .quick-item .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--pv-tint); color: var(--pv-primary); display: grid; place-items: center; font-size: 1.3rem; flex: 0 0 auto; }
-.quick-item.is-emergency .ic { background: var(--pv-grad); color: #fff; }
 .quick-item small { display: block; color: var(--pv-muted); font-size: 0.8rem; font-weight: 500; }
 .quick-item strong { display: block; font-weight: 700; color: var(--pv-navy); font-size: 1rem; line-height: 1.3; }
 .after-strip { padding-top: calc(var(--section-y) + 3rem); }
@@ -490,14 +489,11 @@ textarea.form-control { border-radius: var(--r-md); min-height: 140px; }
 .footer-bottom a { color: rgba(255, 255, 255, 0.7); }
 .footer-bottom a:hover { color: var(--pv-cyan); }
 
-/* ---------- 16. Floating & mobile actions --------------------------- */
-.wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1040; width: 58px; height: 58px; border-radius: 50%; background: var(--pv-grad); color: #fff; display: grid; place-items: center; font-size: 1.7rem; box-shadow: 0 12px 28px rgba(8, 126, 208, 0.4); transition: transform var(--dur) var(--ease-out); }
-.wa-float:hover { transform: scale(1.08); color: #fff; }
-.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040; background: #fff; border-top: 1px solid var(--pv-line); box-shadow: 0 -8px 24px rgba(6, 75, 145, 0.1); display: none; grid-template-columns: 1fr 1fr; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); gap: 0.6rem; }
+/* ---------- 16. Mobile call bar ------------------------------------- */
+.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040; background: #fff; border-top: 1px solid var(--pv-line); box-shadow: 0 -8px 24px rgba(6, 75, 145, 0.1); display: none; grid-template-columns: 1fr; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); gap: 0.6rem; }
 .mobile-bar .btn { justify-content: center; width: 100%; }
 @media (max-width: 767.98px) {
   .mobile-bar { display: grid; }
-  .wa-float { display: none; }
   body { padding-bottom: 76px; }
 }
 

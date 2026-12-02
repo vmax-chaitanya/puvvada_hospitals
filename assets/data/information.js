@@ -15,8 +15,8 @@
    - Leave a value as "" (empty) or [] (empty list) to hide it. The site
      hides empty sections, empty social icons and empty doctor fields.
    - Image paths are relative to the website root (where index.html is).
-   - Phone numbers for WhatsApp must be digits only with country code,
-     for example "919876543210" (no +, spaces or dashes).
+   - The first entry in contact.phone is the number shown in the header,
+     contact page, footer and every "Call" button.
    ===================================================================== */
 
 window.HOSPITAL_INFO = {
@@ -47,9 +47,7 @@ window.HOSPITAL_INFO = {
      Contact details
      --------------------------------------------------------------- */
   contact: {
-    phone: ["08647 225464"],                         // first number is the primary one
-    emergencyPhone: "+91 00000 00002",
-    whatsapp: "910000000000",                        // digits only, with country code
+    phone: ["08647 225464"],                         // mobile number shown in contact and footer
     email: "hospitalpuvvada@gmail.com",
     // Address taken from public directory listings – please verify it.
     address: {
@@ -63,8 +61,7 @@ window.HOSPITAL_INFO = {
     },
     workingHours: [
       { days: "Monday - Saturday", time: "9:00 AM - 8:00 PM" },
-      { days: "Sunday", time: "9:00 AM - 1:00 PM" },
-      { days: "Emergency", time: "24 hours, every day" }
+      { days: "Sunday", time: "9:00 AM - 1:00 PM" }
     ],
     // Paste the "src" from Google Maps > Share > Embed a map.
     // If left empty the site builds a map from mapQuery (or the address above).
@@ -87,23 +84,20 @@ window.HOSPITAL_INFO = {
   },
 
   /* ---------------------------------------------------------------
-     Appointment / WhatsApp settings
+     Call-to-book button label
      --------------------------------------------------------------- */
   appointment: {
-    buttonText: "Book appointment",
-    whatsappMessage: "Hello Puvvada Hospitals, I would like to book an appointment.",
-    doctorMessage: "Hello Puvvada Hospitals, I would like to book an appointment with {doctor}."
+    buttonText: "Call to book"
   },
 
   /* ---------------------------------------------------------------
      Contact form behaviour
-     mode: "whatsapp" opens WhatsApp with the typed message.
-     mode: "demo"     shows a success message only (nothing is sent).
+     The form does not send email. It shows a success message and
+     asks the visitor to call the hospital.
      --------------------------------------------------------------- */
   contactForm: {
-    mode: "whatsapp",
     demoSuccessMessage:
-      "Thank you. This website does not send messages automatically. Please call us or use WhatsApp to reach the hospital directly."
+      "Thank you. This website does not send messages automatically."
   },
 
   /* ---------------------------------------------------------------
@@ -252,7 +246,7 @@ window.HOSPITAL_INFO = {
      Patient care highlights (home page band)
      --------------------------------------------------------------- */
   patientCare: [
-    { icon: "bi-calendar2-check", title: "Easy appointments", description: "Book on WhatsApp or by phone in under a minute." },
+    { icon: "bi-calendar2-check", title: "Easy appointments", description: "Call the hospital and the front desk will confirm a convenient time." },
     { icon: "bi-hourglass-split", title: "Short waiting times", description: "Organised consultation slots to respect your time." },
     { icon: "bi-journal-medical", title: "Clear follow-ups", description: "Written instructions and reminders after every visit." },
     { icon: "bi-translate", title: "Local language support", description: "Staff who speak your language and explain things simply." }
@@ -301,7 +295,7 @@ window.HOSPITAL_INFO = {
     { name: "Srinivasa Rao Gudivada", place: "Sattenapalle", rating: 5, context: "Knee surgery", text: "I had my knee operated here and the follow-up care was excellent. They gave written instructions and called to check on me after discharge." },
     { name: "Anitha Bhimavarapu", place: "Narasaraopet", rating: 4, context: "Diabetes follow-up", text: "I come every month for my sugar check-up. The lab reports are ready the same day and the doctor adjusts my medicines carefully." },
     { name: "Naga Raju Pasupuleti", place: "Piduguralla", rating: 5, context: "Appendix surgery", text: "From admission to discharge everything was well organised. The surgeon and the nursing team were always available to answer our questions." },
-    { name: "Swathi Mandava", place: "Guntur", rating: 5, context: "WhatsApp appointment", text: "Booked my appointment on WhatsApp and got a confirmed slot within an hour. No long queues at the reception. Very convenient for working people." }
+    { name: "Swathi Mandava", place: "Guntur", rating: 5, context: "Phone appointment", text: "Called the hospital and got a confirmed slot within an hour. No long queues at the reception. Very convenient for working people." }
   ],
 
   /* ---------------------------------------------------------------
